@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#091726">
+    <meta name="description" content="Consulta pública de tarifas homologadas vigentes de energia elétrica da ANEEL para consumidores em média e alta tensão (Grupo A) e baixa tensão (Grupo B).">
+    <title>Conexão Energia — Consulta Tarifária</title>
+    <link rel="canonical" href="https://conexaoenergia.netlify.app/consulta-tarifaria/">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Conexão Energia">
+    <meta property="og:title" content="Conexão Energia — Consulta Tarifária">
+    <meta property="og:description" content="Tarifas vigentes ANEEL — Grupos A e B. Modalidades Verde e Azul, TUSD, TE e Demanda.">
+    <meta property="og:url" content="https://conexaoenergia.netlify.app/consulta-tarifaria/">
+
+    <link rel="stylesheet" href="consulta-tarifaria.css">
+
+    <!-- Script síncrono anti-flash de tema -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'light') {
+            document.documentElement.classList.add('light');
+          } else if (saved === 'dark' || prefersDark) {
+            document.documentElement.classList.remove('light');
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Cabeçalho Oficial Conexão Energia -->
+    <header>
+      <div class="wrap nav">
+        <a href="../index.html" class="brand" aria-label="Conexão Energia - Página Inicial">⚡ CONEXÃO <span>ENERGIA</span></a>
+        <div class="nav-actions">
+          <nav aria-label="Navegação principal">
+            <a href="../index.html">Início</a>
+            <a href="../index.html#sobre">Sobre</a>
+            <a href="../index.html#servicos">Serviços</a>
+            <a href="../index.html#tecnologias">Tecnologias</a>
+            <a href="index.html" class="active">Consulta Tarifária</a>
+            <a href="../blog/index.html">Blog Técnico</a>
+            <a href="../index.html#contato">Contato</a>
+          </nav>
+
+          <!-- Status de Autenticação Supabase -->
+          <div id="authNavContainer" class="auth-nav-wrap">
+            <button type="button" id="btnOpenLogin" class="btn-auth-action btn-auth-primary">
+              <span>🔐</span> Entrar
+            </button>
+            <div id="authUserInfo" style="display:none;" class="auth-user-badge">
+              <span class="status-dot" title="Sessão Ativa"></span>
+              <span id="authUserEmail">usuario@empresa.com</span>
+            </div>
+            <button type="button" id="btnLogout" style="display:none;" class="btn-auth-action" title="Encerrar sessão">
+              Sair
+            </button>
+          </div>
+
+          <!-- Seletor de Tema Claro / Escuro -->
+          <div class="theme-switch" role="radiogroup" aria-label="Selecionar tema">
+            <button type="button" class="theme-btn" id="btnThemeLight" aria-label="Tema Claro">☀️ Claro</button>
+            <button type="button" class="theme-btn active" id="btnThemeDark" aria-label="Tema Escuro">🌙 Escuro</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero da Consulta Tarifária -->
+      <section class="hero-tariff">
+        <div class="wrap">
+          <div class="eyebrow">⚡ Inteligência Tarifária ANEEL</div>
+          <h1>Conexão Energia — Consulta Tarifária</h1>
+          <p class="subtitle">Tarifas vigentes ANEEL — Grupos A e B. Valores homologados de aplicação, diferenciação de demanda e consumo, e comparação técnica de modalidades tarifárias.</p>
+        </div>
+      </section>
+
+      <section style="padding: 36px 0;">
+        <div class="wrap">
+          <!-- Banner de Bloqueio/Gate de Autenticação -->
+          <div id="authGateBanner" class="auth-gate-banner" style="display:none;">
+            <div class="auth-gate-text">
+              <h3>🔐 Acesso Restrito a Consultores e Clientes Conexão Energia</h3>
+              <p>A base tarifária homologada da ANEEL requer autenticação segura para consulta em tempo real. Novos acessos são disponibilizados exclusivamente via convite administrativo.</p>
+            </div>
+            <div>
+              <button type="button" id="btnGateLogin" class="btn-primary" style="padding:10px 20px;">
+                Fazer Login com E-mail ⚡
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Painel de Seleção Obrigatória de Distribuidora -->
+          <div class="panel-card" id="selectionPanelCard">
+            <div class="control-row">
+              <div class="combobox-container">
+                <label for="comboboxBtn" class="field-label">Selecionar distribuidora de energia</label>
+                <button type="button" id="comboboxBtn" class="combobox-btn" aria-haspopup="listbox" aria-expanded="false">
+                  <span id="comboboxBtnText">Selecione uma distribuidora...</span>
+                  <span style="font-size:12px;opacity:0.7;">▼</span>
+                </button>
+
+                <div id="comboboxDropdown" class="combobox-dropdown">
+                  <div class="combobox-search-wrap">
+                    <input type="text" id="comboboxSearch" class="combobox-search" placeholder="Pesquisar por nome ou sigla (ex.: CEMIG, CPFL, ENEL)..." autocomplete="off">
+                  </div>
+                  <ul id="comboboxList" class="combobox-list" role="listbox">
+                    <!-- Opções geradas dinamicamente -->
+                  </ul>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" id="btnAtualizar" class="btn-primary" disabled>
+                  <span>🔄</span> Atualizar Tarifas
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Placeholder Inicial -->
+          <div id="initialPlaceholder" class="panel-card" style="text-align:center;padding:50px 20px;">
+            <div style="font-size:2.5rem;margin-bottom:12px;">📊</div>
+            <h2 style="margin:0 0 8px;font-size:1.4rem;">Selecione uma Concessionária</h2>
+            <p style="margin:0;color:var(--muted);max-width:540px;margin:auto;">
+              Escolha acima a distribuidora responsável pelo fornecimento para carregar o conjunto de tarifas homologadas vigentes e a análise técnica comparativa.
+            </p>
+          </div>
+
+          <!-- Estado de Carregamento -->
+          <div id="loadingIndicator" class="loading-box" style="display:none;">
+            <div class="spinner"></div>
+            <div style="font-weight:700;margin-bottom:4px;">Consultando base oficial de dados abertos da ANEEL...</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Extraindo resoluções tarifárias homologatórias e identificando vigência</div>
+          </div>
+
+          <!-- Alerta de Erro -->
+          <div id="errorBox" class="panel-card" style="display:none;background:rgba(239,68,68,0.1);border-color:#ef4444;color:#fca5a5;">
+            <div style="font-weight:700;margin-bottom:4px;">Não foi possível carregar os dados tarifários</div>
+            <div id="errorMessage" style="font-size:0.9rem;"></div>
+          </div>
+
+          <!-- Estado Vazio -->
+          <div id="emptyState" class="panel-card" style="display:none;text-align:center;padding:40px 20px;">
+            <div style="font-size:2rem;margin-bottom:8px;">⚠️</div>
+            <h3 style="margin:0 0 6px;">Nenhuma tarifa vigente encontrada</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Não há registros homologados vigentes para a distribuidora selecionada nesta data.</p>
+          </div>
+
+          <!-- Conteúdo Principal de Dados -->
+          <div id="dataContainer" style="display:none;">
+            <!-- Barra de Status e Metadados -->
+            <div class="status-strip">
+              <div class="status-tag">
+                <span style="color:var(--green);">●</span>
+                <span id="statusTotalVigentes">0 tarifas vigentes</span>
+              </div>
+              <div class="status-tag">
+                <span>Data de Referência:</span>
+                <strong id="refDateDisplay">—</strong>
+              </div>
+              <div class="status-tag">
+                <span>Cobertura:</span>
+                <strong id="statusCoverage">Oficial</strong>
+              </div>
+              <div class="status-tag">
+                <span>Consultado às:</span>
+                <span id="statusConsultedAt">—</span>
+              </div>
+            </div>
+
+            <!-- Alerta Informativo de Datas Indeterminadas (se houver) -->
+            <div id="alertIndeterminadas" style="display:none;background:rgba(56,189,248,0.1);border:1px solid #38bdf8;border-radius:10px;padding:12px;margin-bottom:20px;font-size:0.85rem;color:#bae6fd;">
+              ℹ️ Alguns registros históricos da distribuidora contêm datas em aberto na base CKAN da ANEEL e foram omitidos da visualização vigente para garantir precisão regulatória.
+            </div>
+
+            <!-- 2. Filtros de Tensão e Modalidade -->
+            <div class="panel-card" style="margin-bottom:24px;">
+              <div class="filters-row">
+                <div class="filter-group">
+                  <label>Grupo de Tensão</label>
+                  <div class="toggle-group">
+                    <button type="button" id="btnGrupoA" class="active">Grupo A (Média/Alta)</button>
+                    <button type="button" id="btnGrupoB">Grupo B (Baixa)</button>
+                  </div>
+                </div>
+
+                <div class="filter-group">
+                  <label>Subgrupo (Nível de Tensão)</label>
+                  <select id="selectSubgrupo" class="custom-select">
+                    <option value="TODOS">Todos os subgrupos</option>
+                  </select>
+                </div>
+
+                <div class="filter-group" id="modalidadeControls">
+                  <label>Modalidade Tarifária</label>
+                  <div class="toggle-group">
+                    <button type="button" id="btnModAmbas" class="active">Ambas</button>
+                    <button type="button" id="btnModVerde">Verde</button>
+                    <button type="button" id="btnModAzul">Azul</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="incompatibilityNotice" style="display:none;background:rgba(245,158,11,0.1);border:1px solid #f59e0b;border-radius:10px;padding:12px;font-size:0.9rem;color:#f59e0b;">
+              </div>
+            </div>
+
+            <!-- 3. Comparativo Técnico Lado a Lado: Verde vs Azul -->
+            <div id="comparisonSection" class="comparison-card">
+              <div class="comparison-header">
+                <div>
+                  <h3 style="margin:0;font-size:1.25rem;font-weight:800;">Comparativo Técnico: Verde vs Azul (Subgrupo <span id="comparisonSubgrupoName">A4</span>)</h3>
+                  <p style="margin:4px 0 0;font-size:0.85rem;color:var(--muted);">Condições convencionais homologadas pela ANEEL</p>
+                </div>
+              </div>
+
+              <div class="comparison-grid">
+                <!-- Verde -->
+                <div class="tariff-box verde">
+                  <div class="box-title">
+                    <span style="color:var(--green);">⚡ Tarifa Verde</span>
+                    <span style="font-size:0.8rem;color:var(--muted);">Demanda única</span>
+                  </div>
+
+                  <div class="value-card">
+                    <div class="value-label">Demanda (TUSD)</div>
+                    <div class="value-amount" id="verdeDemandaVal">—</div>
+                    <div style="font-size:0.8rem;color:var(--muted);">Única para Ponta e Fora Ponta</div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="value-card">
+                      <div class="value-label">Consumo Ponta</div>
+                      <div class="value-amount" style="font-size:1.15rem;" id="verdePontaMwh">—</div>
+                      <div class="value-sub" id="verdePontaKwh"></div>
+                    </div>
+                    <div class="value-card">
+                      <div class="value-label">Consumo Fora Ponta</div>
+                      <div class="value-amount" style="font-size:1.15rem;" id="verdeFpMwh">—</div>
+                      <div class="value-sub" id="verdeFpKwh"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Azul -->
+                <div class="tariff-box azul">
+                  <div class="box-title">
+                    <span style="color:var(--blue);">⚡ Tarifa Azul</span>
+                    <span style="font-size:0.8rem;color:var(--muted);">Demanda diferenciada</span>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="value-card">
+                      <div class="value-label">Demanda Ponta</div>
+                      <div class="value-amount" style="font-size:1.15rem;" id="azulDemandaPontaVal">—</div>
+                      <div style="font-size:0.8rem;color:var(--muted);">Horário de Ponta</div>
+                    </div>
+                    <div class="value-card">
+                      <div class="value-label">Demanda Fora Ponta</div>
+                      <div class="value-amount" style="font-size:1.15rem;" id="azulDemandaFpVal">—</div>
+                      <div style="font-size:0.8rem;color:var(--muted);">Horário Fora Ponta</div>
+                    </div>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div class="value-card">
+                      <div class="value-label">Consumo Ponta</div>
+                      <div class="value-amount" style="font-size:1.15rem;" id="azulPontaMwh">—</div>
+                      <div class="value-sub" id="azulPontaKwh"></div>
+                    </div>
+                    <div class="value-card">
+                      <div class="value-label">Consumo Fora Ponta</div>
+                      <div class="value-amount" style="font-size:1.15rem;" id="azulFpMwh">—</div>
+                      <div class="value-sub" id="azulFpKwh"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:18px;padding:14px;background:var(--input-bg);border-radius:10px;font-size:0.85rem;color:var(--muted);">
+                <strong style="color:var(--white);">Nota Regulatória (REN 1.000/2021 ANEEL):</strong> A escolha entre Verde ou Azul depende estritamente do perfil operacional, fator de carga e proporção de consumo no horário de ponta da unidade consumidora. Não é recomendável indicar uma opção econômica sem a análise da curva de carga real.
+              </div>
+            </div>
+
+            <!-- 4. Tabela de Registros Detalhados -->
+            <div class="table-card">
+              <div class="table-header">
+                <div>
+                  <h3 style="margin:0;font-size:1.15rem;font-weight:700;">Registros Detalhados da Resolução Vigente</h3>
+                  <p id="tableCountDisplay" style="margin:4px 0 0;font-size:0.85rem;color:var(--muted);">Exibindo tarifas vigentes</p>
+                </div>
+
+                <div class="pagination-wrap">
+                  <button type="button" id="btnPrevPage" class="btn-page" disabled>Anterior</button>
+                  <span id="pageIndicator" style="font-size:0.9rem;font-weight:700;">Página 1</span>
+                  <button type="button" id="btnNextPage" class="btn-page">Próxima</button>
+                </div>
+              </div>
+
+              <div class="table-scroll">
+                <table class="tariff-table">
+                  <thead>
+                    <tr>
+                      <th>Subgrupo</th>
+                      <th>Modalidade</th>
+                      <th>Posto Horário</th>
+                      <th>Grandeza / Unidade</th>
+                      <th style="text-align:right;">TUSD Oficial</th>
+                      <th style="text-align:right;">TE Oficial</th>
+                      <th style="text-align:right;">Equivalente (R$/kWh)</th>
+                      <th>Condições / Detalhe</th>
+                      <th>Ato Homologatório</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tariffTableBody">
+                    <!-- Registros preenchidos dinamicamente -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 5. Caixa Regulatória Obrigatória -->
+            <div class="regulatory-box">
+              <p style="margin:0 0 8px;"><strong style="font-size:0.95rem;">Alcance dos Valores e Limites Regulatórios</strong></p>
+              <p style="margin:0 0 6px;">Os valores apresentados correspondem à <strong>Tarifa de Aplicação</strong> homologada pela Agência Nacional de Energia Elétrica (ANEEL), nos termos da Resolução Normativa nº 1.000/2021 e do Prodist.</p>
+              <p style="margin:0;"><strong>Componentes NÃO inclusos nesta base oficial:</strong> Tributos estaduais (ICMS sob o regime de imposto por dentro conforme legislação local), tributos federais (PIS e COFINS), adicionais de bandeiras tarifárias (Verde, Amarela, Vermelha 1 ou 2) e taxa de iluminação pública (CIP/COSIP).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal de Login Supabase Auth -->
+    <div id="loginModal" class="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="auth-modal-card">
+        <div class="auth-modal-header">
+          <h2 id="modalTitle"><span>⚡</span> Autenticação Conexão Energia</h2>
+          <button type="button" id="btnCloseLogin" class="auth-modal-close" aria-label="Fechar modal">✕</button>
+        </div>
+        <div class="auth-modal-body">
+          <div id="loginErrorAlert" class="auth-error-alert" role="alert"></div>
+
+          <form id="loginForm" onsubmit="return false;">
+            <div class="auth-form-field">
+              <label for="loginEmail">E-mail Corporativo</label>
+              <input type="email" id="loginEmail" placeholder="nome@empresa.com.br" required autocomplete="email">
+            </div>
+
+            <div class="auth-form-field">
+              <label for="loginPassword">Senha de Acesso</label>
+              <input type="password" id="loginPassword" placeholder="Sua senha" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" id="btnSubmitLogin" class="btn-submit" style="margin-top:10px;">
+              Entrar na Plataforma
+            </button>
+          </form>
+
+          <div class="auth-notice-box">
+            Acesso reservado a consultores e clientes autorizados.<br>
+            Cadastros são realizados exclusivamente via convite administrativo.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rodapé Oficial Conexão Energia -->
+    <footer>
+      <div class="wrap foot">
+        <span>© <span id="year">2026</span> Conexão Energia</span>
+        <span>Consultoria independente em engenharia e energia</span>
+      </div>
+    </footer>
+
+    <!-- Script de Tema Claro/Escuro -->
+    <script>
+      (function() {
+        var btnLight = document.getElementById('btnThemeLight');
+        var btnDark = document.getElementById('btnThemeDark');
+        var html = document.documentElement;
+
+        function updateButtons(theme) {
+          if (theme === 'light') {
+            btnLight.classList.add('active');
+            btnDark.classList.remove('active');
+          } else {
+            btnDark.classList.add('active');
+            btnLight.classList.remove('active');
+          }
+        }
+
+        var current = html.classList.contains('light') ? 'light' : 'dark';
+        updateButtons(current);
+
+        btnLight.addEventListener('click', function() {
+          html.classList.add('light');
+          localStorage.setItem('theme', 'light');
+          updateButtons('light');
+        });
+
+        btnDark.addEventListener('click', function() {
+          html.classList.remove('light');
+          localStorage.setItem('theme', 'dark');
+          updateButtons('dark');
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+      })();
+    </script>
+
+    <!-- Supabase JS CDN e Módulos de Autenticação -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="consulta-tarifaria.js"></script>
+  </body>
+</html>
