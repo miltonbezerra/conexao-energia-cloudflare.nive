@@ -195,17 +195,11 @@
 
   // 1. Carregar distribuidoras (requer autenticação)
   async function loadDistribuidoras() {
-    const token = await window.ConexaoAuth.getAccessToken();
-    if (!token) {
-      comboboxBtnText.textContent = "Autenticação requerida";
-      return;
-    }
 
     comboboxBtnText.textContent = "Carregando distribuidoras...";
     try {
       const res = await fetch("/api/distribuidoras", {
         headers: {
-          Authorization: "Bearer " + token,
           Accept: "application/json",
         },
       });
@@ -295,11 +289,6 @@
   async function fetchTarifas() {
     if (!selectedSigla) return;
 
-    const token = await window.ConexaoAuth.getAccessToken();
-    if (!token) {
-      openLoginModal("Sessão expirada ou não autenticada.");
-      return;
-    }
 
     loadingIndicator.style.display = "block";
     initialPlaceholder.style.display = "none";
@@ -311,7 +300,6 @@
     try {
       const res = await fetch("/api/tarifas?sigAgente=" + encodeURIComponent(selectedSigla), {
         headers: {
-          Authorization: "Bearer " + token,
           Accept: "application/json",
         },
       });
@@ -597,8 +585,10 @@
     };
   }
 
-  // Inicialização vinculada ao Supabase Auth
-  window.ConexaoAuth.onAuthStateChange((event, session, user) => {
-    updateAuthUI(user);
-  });
+  // Consulta aberta, sem login (decisao do Milton em 2026-12-12).
+  // Para fechar novamente, restaurar onAuthStateChange/updateAuthUI.
+  if (btnOpenLogin) btnOpenLogin.style.display = "none";
+  if (authGateBanner) authGateBanner.style.display = "none";
+  comboboxBtn.disabled = false;
+  loadDistribuidoras();
 })();
