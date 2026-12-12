@@ -1,0 +1,1 @@
+const q=document.getElementById('blog-search');if(q){q.addEventListener('input',()=>{const v=q.value.toLowerCase().trim();let any=false;document.querySelectorAll('[data-search]').forEach(el=>{const show=!v||el.dataset.search.includes(v);el.style.display=show?'':'none';if(show)any=true});const e=document.getElementById('blog-empty');if(e)e.hidden=any;});}
