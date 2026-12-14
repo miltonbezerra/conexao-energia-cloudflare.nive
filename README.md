@@ -4,33 +4,47 @@ Site institucional da Conexão Energia, consultoria independente em engenharia e
 
 - **Site publicado:** https://conexaoenergia.pages.dev/
 - **Repositório:** https://github.com/miltonbezerra/conexao-energia-cloudflare.nive
-- **Hospedagem:** Cloudflare Pages, projeto `conexaoenergia`, plano gratuito
+- **Hospedagem:** Cloudflare Pages, projeto `conexaoenergia`, plano gratuito, ligado a este repositório: alteração aprovada e enviada ao GitHub publica sozinha.
 
 ## Estrutura
 
 ```
 conexao-energia-cloudflare.nive/
-├── README.md          este arquivo
-├── COMO-ATUALIZAR.md  fluxo de atualização do site
+├── README.md              este arquivo
+├── COMO-ATUALIZAR.md      fluxo de atualização do site e da pasta local
+├── CALENDARIO-EDITORIAL.md  pauta do blog, 3 posts por semana
+├── functions/             APIs do Cloudflare Pages (Consulta Tarifária ANEEL)
 └── public/
-    └── index.html     página principal do site (arquivo único, com imagens embutidas)
+    ├── index.html         página principal, com os 6 serviços e a calculadora Solar + BESS
+    ├── blog/              Blog Técnico, post recente em destaque e menu lateral
+    └── consulta-tarifaria/  Consulta Tarifária ANEEL
 ```
 
-O `index.html` é autossuficiente: HTML, CSS, JavaScript e imagens vão dentro do próprio arquivo. Não precisa de build, servidor local nem dependências para abrir no navegador.
+## Consulta Tarifária
+
+Aberta para apresentação, sem login, por decisão do Milton em 2026-12-12: https://conexaoenergia.pages.dev/consulta-tarifaria/
+
+Consulta as tarifas direto na base da ANEEL, por distribuidora, grupo e modalidade. A autenticação antiga continua guardada no código e pode ser religada quando o Milton quiser fechar a área de novo.
 
 ## Como guardar no seu HD
 
-Baixe o arquivo `conexao-energia-cloudflare.nive.zip`, descompacte numa pasta do seu HD, por exemplo `C:\Projetos TI\Agentes_IA\Projetos_Ativos\conexao-energia-cloudflare.nive`, e pronto: essa pasta é a cópia local do projeto. Para ver o site, abra `public/index.html` no navegador.
+A pasta local é uma cópia deste repositório, sem pacote zip. Uma vez só, clone:
+
+```
+git clone https://github.com/miltonbezerra/conexao-energia-cloudflare.nive.git
+```
+
+Depois, sempre que quiser a versão mais nova, dentro da pasta:
+
+```
+git pull
+```
 
 ## Fluxo de alterações
 
-1. Você pede a alteração para a Nive aqui no chat.
-2. A Nive edita o site, republica na Cloudflare Pages e o endereço público atualiza.
-3. A mesma alteração é enviada ao repositório no GitHub, em `public/index.html`.
-4. Você baixa a versão nova ou atualiza sua pasta local com `git pull`, se tiver clonado o repositório.
+1. Você pede a alteração para a Nive aqui no chat e aprova antes de qualquer mudança.
+2. A Nive edita e envia ao repositório no GitHub.
+3. O Cloudflare publica sozinho a partir do GitHub e o endereço público atualiza.
+4. Você roda `git pull` na sua pasta quando quiser, e ela fica igual ao repositório.
 
 Assim, site publicado, GitHub e pasta local ficam sempre com a mesma versão.
-
-## Observação
-
-A área Consulta Tarifária, que depende de banco de dados e autenticação de usuário, ficou fora desta versão por decisão do Milton em 2026-12-12. Ela continua existindo no repositório em `public/consulta-tarifaria`, sem link na página principal, até ser retomada.
