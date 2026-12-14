@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog Técnico | Conexão Energia</title>
+    <link>https://conexaoenergia.pages.dev/blog/</link>
+    <atom:link href="https://conexaoenergia.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Engenharia elétrica e eficiência energética em João Pessoa: demanda contratada, tarifas, energia solar, BESS e redução da fatura, pelo Eng. Milton Bezerra.</description>
+    <language>pt-BR</language>
+    <lastBuildDate>Mon, 14 Dec 2026 12:38:00 GMT</lastBuildDate>
+    <item>
+      <title>Demanda contratada errada: o custo invisível na fatura da sua empresa em João Pessoa</title>
+      <link>https://conexaoenergia.pages.dev/blog/demanda-contratada-errada-empresas-joao-pessoa/</link>
+      <guid isPermaLink="true">https://conexaoenergia.pages.dev/blog/demanda-contratada-errada-empresas-joao-pessoa/</guid>
+      <description>Empresas do Grupo A em João Pessoa pagam pela demanda contratada, usem ou não. Entenda ultrapassagem, tolerância e como revisar o contrato sem risco de penalidade.</description>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Armazenamento inteligente de energia: quando vale a pena investir em BESS?</title>
+      <link>https://conexaoenergia.pages.dev/blog/bess-armazenamento-para-empresas/</link>
+      <guid isPermaLink="true">https://conexaoenergia.pages.dev/blog/bess-armazenamento-para-empresas/</guid>
+      <description>Entenda o funcionamento de sistemas BESS, gerenciamento de demanda no pico, integração solar e critérios reais de viabilidade para empresas.</description>
+      <pubDate>Sat, 12 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Energia solar ainda é um bom investimento?</title>
+      <link>https://conexaoenergia.pages.dev/blog/energia-solar-ainda-vale-a-pena/</link>
+      <guid isPermaLink="true">https://conexaoenergia.pages.dev/blog/energia-solar-ainda-vale-a-pena/</guid>
+      <description>Entenda os fatores técnicos, regulatórios e econômicos que determinam se a energia solar fotovoltaica ainda vale a pena após a Lei 14.300/2022.</description>
+      <pubDate>Sat, 12 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Sua conta de energia está mais cara do que deveria?</title>
+      <link>https://conexaoenergia.pages.dev/blog/sua-conta-de-energia-esta-cara/</link>
+      <guid isPermaLink="true">https://conexaoenergia.pages.dev/blog/sua-conta-de-energia-esta-cara/</guid>
+      <description>Entenda o que pode estar elevando o valor da sua fatura e descubra quando vale a pena solicitar uma avaliação técnica da sua instalação.</description>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
