@@ -6,7 +6,14 @@
     <atom:link href="https://conexaoenergia.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engenharia elétrica e eficiência energética em João Pessoa: demanda contratada, tarifas, energia solar, BESS e redução da fatura, pelo Eng. Milton Bezerra.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Mon, 14 Dec 2026 12:38:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Tarifa Hora Certa: o preço da energia por horário chega ao Grupo B</title>
+      <link>https://conexaoenergia.pages.dev/blog/tarifa-hora-certa-grupo-b-joao-pessoa/</link>
+      <guid isPermaLink="true">https://conexaoenergia.pages.dev/blog/tarifa-hora-certa-grupo-b-joao-pessoa/</guid>
+      <description>A ANEEL aprovou a Tarifa Hora Certa: preço da energia por horário para o Grupo B acima de 500 kWh/mês, a partir de 2028. O que muda para comércio, condomínio e quem tem solar em João Pessoa.</description>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Demanda contratada errada: o custo invisível na fatura da sua empresa em João Pessoa</title>
       <link>https://conexaoenergia.pages.dev/blog/demanda-contratada-errada-empresas-joao-pessoa/</link>
