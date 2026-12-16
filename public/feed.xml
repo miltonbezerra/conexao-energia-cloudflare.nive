@@ -6,7 +6,14 @@
     <atom:link href="https://conexaoenergia.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Engenharia elétrica e eficiência energética em João Pessoa: demanda contratada, tarifas, energia solar, BESS e redução da fatura, pelo Eng. Milton Bezerra.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 11:57:28 GMT</lastBuildDate>
+    <item>
+      <title>Multa de energia reativa: por que seu condomínio ou comércio paga e como eliminar</title>
+      <link>https://conexaoenergia.pages.dev/blog/multa-energia-reativa-condominio-comercio/</link>
+      <guid isPermaLink="true">https://conexaoenergia.pages.dev/blog/multa-energia-reativa-condominio-comercio/</guid>
+      <description>Fator de potência abaixo de 0,92 gera cobrança de energia reativa excedente. Entenda a causa, o banco de capacitores e os riscos de uma correção mal feita.</description>
+      <pubDate>Wed, 16 Dec 2026 11:57:28 GMT</pubDate>
+    </item>
     <item>
       <title>Tarifa Hora Certa: o preço da energia por horário chega ao Grupo B</title>
       <link>https://conexaoenergia.pages.dev/blog/tarifa-hora-certa-grupo-b-joao-pessoa/</link>
